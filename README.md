@@ -1,258 +1,357 @@
-# DigiGold — Thanga Roja Jewellers
+# 💰 AurumSave
 
-**Digital gold savings platform** allowing customers to invest in gold‑backed schemes with daily benefit tiers, maturity tracking, and email notifications.
+> Enterprise Digital Gold Savings & Investment Management Platform
 
----
+![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4?style=for-the-badge\&logo=php)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge\&logo=mysql)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge\&logo=bootstrap)
+![Security](https://img.shields.io/badge/Security-CSRF%20Protected-success?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen?style=for-the-badge)
 
-## ✨ Tech Stack
+AurumSave is a modern digital gold investment platform that enables customers to invest in gold-backed savings schemes, track maturity progress, manage installments, receive automated notifications, and redeem accumulated gold through an intuitive self-service portal.
 
-- **Backend:** PHP 8+ (vanilla, no framework) 
-- **Database:** MySQL (PDO with prepared statements) 
-- **Email:** PHPMailer via SMTP 
-- **Auth:** Session‑based with CSRF protection 
-- **Frontend:** Bootstrap 5, Font Awesome 6, Google Fonts (Playfair Display + Inter) 
-
----
-
-## 📦 Prerequisites
-
-- PHP 8.0+ (with `pdo_mysql`, `openssl`, `mbstring` extensions) 
-- MySQL 5.7+ 
-- Composer 
-- Apache / Nginx (or XAMPP/WAMP for local dev) 
+Designed for jewellery businesses, financial institutions, and digital gold providers seeking a scalable and secure investment management solution.
 
 ---
 
-## 🚀 Setup
+## ✨ Features
 
-1. **Clone / download**
-   ```bash
-   git clone <repo-url>
-   cd clientagold
-   ```
-2. **Install dependencies**
-   ```bash
-   composer install
-   ```
-3. **Environment variables**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your DB, CashFree, and SMTP credentials
-   ```
-   The required variables are listed below.
-4. **Database migration**
-   ```bash
-   mysql -u <user> -p <database_name> < database/digigold_migration.sql
-   ```
-   or import `database/digigold_migration.sql` via phpMyAdmin.
-5. **Web server configuration**
-   - Point your document root to the project folder (e.g., `htdocs/clientagold` for XAMPP). 
-   - Ensure `mod_rewrite`/`AllowOverride All` is enabled if you want clean URLs.
+### 👤 Customer Portal
 
----
+* Digital Gold Investment Enrollment
+* Gold Savings Scheme Management
+* Installment Tracking
+* Maturity Progress Monitoring
+* Gold Rate Tracking
+* Investment History
+* Redemption Requests
+* Email Notifications
+* KYC Management
+* Multi-Device Access
 
-## 🔑 Environment Variables
+### ⚙️ Administration Dashboard
 
-| Variable | Description |
-|---|---|
-| `DB_HOST` | MySQL host |
-| `DB_PORT` | MySQL port |
-| `DB_USER` | MySQL username |
-| `DB_PASS` | MySQL password |
-| `DB_NAME` | Database name |
-| `CASHFREE_APP_ID` | CashFree application ID |
-| `CASHFREE_SECRET_KEY` | CashFree secret key |
-| `SMTP_HOST` | SMTP server hostname |
-| `SMTP_PORT` | SMTP server port |
-| `SMTP_USERNAME` | SMTP auth username |
-| `SMTP_PASSWORD` | SMTP auth password |
-| `SMTP_SECURE` | TLS/SSL method (`tls` or `ssl`) |
-| `SMTP_FROM_EMAIL` | Sender address |
-| `APP_URL` | Base URL of the app (e.g., `http://localhost/clientagold`) |
-| `APP_ENV` | `development` or `production` |
+* Customer Management
+* Scheme Configuration
+* Gold Rate Management
+* Investment Monitoring
+* Redemption Processing
+* KYC Verification
+* Audit Logs
+* Reporting Dashboard
+* Notification Management
+
+### 📈 Investment Engine
+
+* Daily Gold Rate Tracking
+* Benefit Tier Calculation
+* Automatic Maturity Tracking
+* Installment Management
+* Reward Computation
+* Redemption Workflow
 
 ---
 
-## 🗂️ Project Structure
+## 🚀 Why AurumSave?
 
+Traditional gold savings schemes are often managed manually, resulting in operational overhead and limited transparency.
+
+AurumSave digitizes the entire lifecycle:
+
+* Customer Enrollment
+* Installment Collection
+* Gold Rate Calculation
+* Benefit Management
+* Maturity Processing
+* Redemption Handling
+
+All through a centralized platform.
+
+---
+
+## 🏗️ Architecture
+
+```text
+Customer Portal
+       │
+       ▼
+Authentication Layer
+       │
+       ▼
+Business Logic Engine
+       │
+ ┌─────┴─────┐
+ ▼           ▼
+Database   Email Service
+       │
+       ▼
+Cron Automation
 ```
-clientagold/
-├── admin/                     # Admin panel pages
-├── api/                       # Public API endpoints
-│   ├── auth_guard.php
-│   ├── get_gold_rate.php
-│   └── ...
-├── cron/                      # Scheduled jobs
-│   └── dg_cron.php
-├── customer/                  # Customer‑facing UI
-│   ├── dashboard.php
-│   ├── dg_scheme_list.php
-│   ├── dg_scheme_enroll.php
-│   ├── dg_payment.php
-│   └── ...
-├── database/                  # Migration script
-│   └── digigold_migration.sql
-├── includes/                  # Core logic & helpers
-│   ├── config.php
-│   ├── auth.php
-│   ├── session.php
-│   ├── csrf.php
-│   ├── digigold_helper.php
-│   └── email.php
+
+---
+
+## 🛠️ Technology Stack
+
+### Backend
+
+* PHP 8+
+* PDO
+* MySQL
+
+### Frontend
+
+* Bootstrap 5
+* JavaScript
+* HTML5
+* CSS3
+
+### Integrations
+
+* PHPMailer
+* SMTP
+* Payment Gateway Integration
+* Scheduled Cron Jobs
+
+### Security
+
+* CSRF Protection
+* Session Security
+* Prepared Statements
+* Input Validation
+
+---
+
+## 📂 Project Structure
+
+```text
+aurumsave/
+│
+├── admin/
+├── api/
+├── customer/
+├── cron/
+├── includes/
+├── database/
+├── tests/
+├── vendor/
 ├── assets/
-│   ├── css/digigold.css       # DigiGold‑specific styles
-│   └── js/digigold.js
-├── tests/                     # PHPUnit tests
-│   ├── Unit/
-│   └── Integration/
-├── vendor/                    # Composer packages
-├── .env.example               # Example env file
+│
 ├── composer.json
 ├── phpunit.xml
-└── README.md                  # ← **this file**
+├── .env.example
+└── README.md
 ```
 
 ---
 
-## 📊 Database Schema (summary)
+## 🔥 Core Modules
 
-| Table | Purpose |
-|---|---|
-| `dg_gold_rates` | Historical gold rates (22k & 24k) with effective date |
-| `dg_schemes` | Scheme definitions, benefit tiers, limits |
-| `dg_enrollments` | Customer enrollment per scheme, totals, PAN flag |
-| `dg_payments` | Individual installments, credited grams, benefit tier |
-| `dg_redemptions` | Redemption requests (maturity / early) |
-| `dg_kyc_documents` | Uploaded PAN/Aadhaar etc. for verification |
-| `dg_stores` | Physical store locations for redemption |
-| `dg_audit_log` | System‑wide audit trail for admin/customer actions |
+### Gold Savings Schemes
 
-*All tables are prefixed with `dg_` to avoid collisions with existing tables.*
+Supports:
 
----
+* Fixed-Term Plans
+* Benefit-Based Plans
+* Daily Savings Models
+* Flexible Contribution Plans
 
-## 🏗️ Architecture Overview
+### Investment Tracking
 
-```mermaid
-flowchart LR
-    subgraph UI[Presentation Layer]
-        A1[Customer pages] -->|POST/GET| B1[Auth / CSRF]
-        A2[Admin pages] -->|POST/GET| B1
-    end
-    subgraph Business[Business Logic]
-        B1 --> C1[digigold_helper.php]
-        C1 --> D1[MySQL (PDO)]
-        C1 --> E1[EmailService (PHPMailer)]
-        C1 --> F1[CashFree SDK]
-    end
-    subgraph Data[Data Layer]
-        D1 --> G1[dg_* tables]
-    end
-    subgraph Jobs[Cron]
-        H1[dg_cron.php] --> D1
-    end
-    UI --> Business
-    Business --> Data
-    Jobs --> Business
-```
+Track:
+
+* Total Deposits
+* Gold Accumulation
+* Installments Paid
+* Pending Payments
+* Maturity Progress
+
+### KYC Verification
+
+Manage:
+
+* PAN Verification
+* Aadhaar Verification
+* Document Uploads
+* Approval Workflows
+
+### Redemption Management
+
+* Gold Redemption Requests
+* Maturity Claims
+* Early Closure Requests
+* Store Collection Tracking
 
 ---
 
-## 📡 API Endpoints (quick reference)
+## 📡 API Services
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/get_gold_rate.php` | Returns latest 22k gold rate and effective date |
-| `POST` | `/api/process_gold_investment.php` | Handles payment callback from CashFree, records installment |
-| `GET` | `/api/notifications.php` | Retrieves unread notifications for the logged‑in user |
-| `POST` | `/api/check-subscription.php` | Validates a customer's CashFree subscription status |
-| *(others…)* | See the `api/` folder for full list |
+| Endpoint                           | Purpose                 |
+| ---------------------------------- | ----------------------- |
+| `/api/get_gold_rate.php`           | Latest Gold Rates       |
+| `/api/process_gold_investment.php` | Investment Processing   |
+| `/api/notifications.php`           | Customer Notifications  |
+| `/api/check-subscription.php`      | Subscription Validation |
 
-All API files include `auth_guard.php` which ensures the user is authenticated via session.
-
----
-
-## ⏰ Cron Jobs
-
-The daily job `cron/dg_cron.php` performs:
-- **Maturity check** – marks enrollments as `matured` when the maturity date is reached.
-- **Email alerts** – sends maturity and PAN reminder emails.
-- **Redemption deadline enforcement** – flags overdue redemptions.
-
-Add to your scheduler:
-```bash
-# Linux (crontab -e)
-0 0 * * * php /path/to/clientagold/cron/dg_cron.php
-
-# Windows Task Scheduler
-php C:\path\to\clientagold\cron\dg_cron.php
-```
----
-
-## 📧 Email Notifications
-
-`includes/email.php` defines `EmailService` with the following templates:
-- **Welcome Email** – sent after account creation.
-- **Payment Received** – receipt with transaction ID and amount.
-- **Payment Pending** – informs the user the payment is under review.
-- **Redemption Confirmation** – (added later) informs about successful gold redemption.
-
-All emails are sent via PHPMailer using the SMTP settings from `.env`.
+REST-style APIs power all customer interactions.
 
 ---
 
-## 🧪 Testing
+## 📊 Database Design
 
-The test suite uses an **in‑memory SQLite** database, so no live MySQL connection is required.
-```bash
-# Run all tests
-vendor/bin/phpunit
+Core Tables:
 
-# Unit tests only
-vendor/bin/phpunit --testsuite Unit
+| Table            |
+| ---------------- |
+| dg_gold_rates    |
+| dg_schemes       |
+| dg_enrollments   |
+| dg_payments      |
+| dg_redemptions   |
+| dg_kyc_documents |
+| dg_stores        |
+| dg_audit_log     |
 
-# Integration tests only
-vendor/bin/phpunit --testsuite Integration
+Designed with scalability and auditability in mind.
 
-# With coverage (requires Xdebug)
-vendor/bin/phpunit --coverage-text
-```
+---
+
+## ⏰ Automation Engine
+
+Scheduled background jobs handle:
+
+* Maturity Detection
+* Benefit Calculation
+* Payment Reminders
+* Redemption Monitoring
+* Email Notifications
+
+This minimizes manual intervention and ensures operational consistency.
+
+---
+
+## 📧 Notification System
+
+Automated email workflows include:
+
+* Welcome Emails
+* Payment Confirmations
+* Payment Reminders
+* Maturity Alerts
+* Redemption Updates
+* Account Notifications
+
+Powered through SMTP and PHPMailer.
 
 ---
 
 ## 🔐 Security Features
 
-- **CSRF tokens** on every POST form (`includes/csrf.php`).
-- **Prepared statements** for all DB interactions – no raw SQL concatenation.
-- **Rate limiting** on enrollment and payment endpoints (max 5 attempts / 5 min).
-- **Session hardening** (`includes/session_config.php`).
-- **Secrets** are stored only in `.env`; never committed to source.
-- **Audit log** (`dg_audit_log`) records admin and customer actions.
+### Authentication
+
+* Session-Based Login
+* Secure Logout
+* Access Control
+
+### Data Protection
+
+* CSRF Protection
+* SQL Injection Prevention
+* Input Sanitization
+* Secure Environment Variables
+
+### Compliance
+
+* Audit Logging
+* KYC Document Tracking
+* Transaction History Recording
+
+---
+
+## 🧪 Testing
+
+Supports:
+
+* Unit Testing
+* Integration Testing
+* Automated Validation
+* Coverage Reporting
+
+```bash
+vendor/bin/phpunit
+```
+
+---
+
+## 🌐 Deployment
+
+Compatible with:
+
+* Shared Hosting
+* VPS Servers
+* Dedicated Servers
+* Cloud Infrastructure
+
+Environment configuration handled through `.env`.
+
+---
+
+## 📈 Roadmap
+
+* [ ] Mobile Application
+* [ ] Multi-Branch Support
+* [ ] Multi-Tenant Architecture
+* [ ] Investment Analytics Dashboard
+* [ ] SMS Notifications
+* [ ] WhatsApp Integration
+* [ ] PDF Statements
+* [ ] Customer Referral Program
+* [ ] AI Investment Insights
 
 ---
 
 ## 🤝 Contributing
 
-1. Fork the repository.
-2. Create a feature branch: `git checkout -b feature/your-feature`.
-3. Write or update tests for your change.
-4. Ensure all tests pass: `vendor/bin/phpunit`.
-5. Commit with a clear message.
-6. Open a Pull Request.
+Contributions are welcome.
+
+```bash
+git checkout -b feature/new-feature
+git commit -m "Add new feature"
+git push origin feature/new-feature
+```
+
+Create a Pull Request describing your changes.
 
 ---
 
 ## 📄 License
 
-*Specify the license here (e.g., MIT).*
+MIT License
+
+See the LICENSE file for details.
 
 ---
 
-## 📞 Contact / Support
+## ⭐ Highlights
 
-- Open an issue on the repository for bugs or feature requests.
-- For security concerns, email `security@thangarojajewellers.com`.
+* Digital Gold Investment Platform
+* Secure Customer Portal
+* Automated Maturity Tracking
+* Gold Rate Management
+* KYC Verification
+* Email Automation
+* Payment Gateway Ready
+* Production Ready Architecture
 
 ---
 
-*Happy coding and welcome to the DigiGold ecosystem!*
+<div align="center">
+
+### 💰 AurumSave
+
+Digital Gold Savings Platform for Modern Jewellery Businesses
+
+Built with PHP • MySQL • Bootstrap
+
+⭐ Star this repository if you found it useful
+
+</div>
