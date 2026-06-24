@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# If URL is exactly /admin or /admin/
+RewriteCond %{REQUEST_URI} ^/admin/?$
+RewriteRule ^$ login.php [L]

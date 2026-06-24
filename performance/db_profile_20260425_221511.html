@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DigiGold DB Query Profile</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;padding:20px}
+.container{max-width:1400px;margin:0 auto}
+h1{font-size:1.6rem;color:#fbbf24;margin-bottom:5px}
+.subtitle{color:#94a3b8;font-size:0.8rem;margin-bottom:25px}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:12px;overflow:hidden;border:1px solid #334155;margin-bottom:30px}
+th{background:#334155;text-align:left;padding:10px 12px;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:#94a3b8;position:sticky;top:0}
+td{padding:9px 12px;border-top:1px solid #1e293b;font-size:0.8rem}
+tr:hover td{background:#263344}
+.fast{color:#4ade80}.ok{color:#fbbf24}.slow{color:#f87171}
+.query-box{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px 14px;margin:6px 0;font-size:0.7rem;font-family:monospace;color:#94a3b8;word-break:break-all}
+.section-title{font-size:1rem;color:#fbbf24;margin:25px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:25px}
+.card{background:#1e293b;border-radius:12px;padding:14px;border:1px solid #334155}
+.card-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;margin-bottom:5px}
+.card-value{font-size:1.4rem;font-weight:700;color:#fbbf24}
+.footer{text-align:center;color:#475569;font-size:0.7rem;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>DigiGold DB Query Profile</h1>
+<p class="subtitle">Run: 2026-04-25 22:15:11 | Base URL: http://localhost/clientagold</p>
+<div class="cards">
+  <div class="card"><div class="card-label">Total Pages</div><div class="card-value">--</div></div>
+  <div class="card"><div class="card-label">Total Queries</div><div class="card-value">0</div></div>
+  <div class="card"><div class="card-label">Total Slow Queries</div><div class="card-value" style="color:#f87171">0</div></div>
+  <div class="card"><div class="card-label">Avg Queries/Page</div><div class="card-value">0</div></div>
+</div>
+<h2 class="section-title">Pages by Query Count</h2>
+<table>
+<thead><tr><th>#</th><th>Page</th><th>Queries</th><th>DB Time (ms)</th><th>Exec Time (ms)</th><th>Slow Queries</th><th>HTTP</th></tr></thead>
+<tbody><tr><td>0</td><td><code>Customer Dashboard</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>855.46</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>1</td><td><code>DigiGold Scheme List</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>105.45</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>2</td><td><code>DigiGold Scheme Detail</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>141.48</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>3</td><td><code>DigiGold My Schemes</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>40.41</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>4</td><td><code>Customer Payments</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>81.48</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>5</td><td><code>Scheme List</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>64.55</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>6</td><td><code>Scheme Detail</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>133.58</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>7</td><td><code>Investment History</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>51.72</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>8</td><td><code>Customer Profile</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>59.63</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>9</td><td><code>Customer Support</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>99.51</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>10</td><td><code>Admin DG Enrollments</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>168.19</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>11</td><td><code>Admin DG Payments</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>63.2</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>12</td><td><code>Admin DG Redemptions</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>93.56</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>13</td><td><code>Admin DG Schemes</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>93.28</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>14</td><td><code>Admin Gold Rates</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>96.01</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>15</td><td><code>Admin DG Reports</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>58.67</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>16</td><td><code>Admin Customers</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>803.42</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>17</td><td><code>Admin Customer Details</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>241.76</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>18</td><td><code>Admin Customer Payments</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>236.74</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>19</td><td><code>Admin Schemes</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>118.19</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>20</td><td><code>Admin Scheme Enrollments</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>110.9</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>21</td><td><code>Admin Scheme Redemptions</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>62.48</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>22</td><td><code>Admin Gold Investments</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>51</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>23</td><td><code>Admin Payments</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>61.67</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>24</td><td><code>Admin Reports</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>39.37</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>25</td><td><code>Admin System Logs</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>65.92</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>26</td><td><code>Admin Support</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>63.31</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>27</td><td><code>API Get Gold Rate</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>1.96</td><td class="fast">0</td><td class="slow">401</td></tr>
+<tr><td>28</td><td><code>API Customers</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>4.66</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>29</td><td><code>API Schemes</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>1.84</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>30</td><td><code>API Payments</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>2.45</td><td class="fast">0</td><td class="fast">200</td></tr>
+<tr><td>31</td><td><code>Cron DigiGold</code></td><td class="fast"><strong>0</strong></td><td class="fast">0</td><td>1.21</td><td class="fast">0</td><td class="slow">403</td></tr>
+</tbody></table><div class="footer">DigiGold DB Query Profile — 2026-04-25 22:15:11</div></div></body></html>

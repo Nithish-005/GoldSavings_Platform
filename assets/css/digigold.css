@@ -1,0 +1,350 @@
+/* DigiGold Module Styles */
+/* Uses Bootstrap 5 variables and never overrides existing site styles */
+
+:root {
+    --dg-gold: #C9A84C;
+    --dg-gold-light: #F5E6C8;
+    --dg-gold-dark: #8B6914;
+    --dg-text-on-gold: #1a1a1a;
+    --dg-tier1: #2ecc71;
+    --dg-tier2: #f39c12;
+    --dg-tier3: #e67e22;
+    --dg-tier4: #e74c3c;
+    --dg-tier-none: #95a5a6;
+}
+
+/* Main Content Container */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-bottom: 100px;
+}
+
+/* Hero Banner */
+.dg-hero-banner {
+    background: linear-gradient(135deg, var(--dg-gold-dark), var(--dg-gold));
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.dg-hero-banner h1, .dg-hero-banner h2, .dg-hero-banner h3 {
+    color: white;
+    margin-bottom: 0;
+}
+
+/* Scheme Card */
+.dg-scheme-card {
+    background: white;
+    border-radius: 12px;
+    border-top: 3px solid var(--dg-gold);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dg-scheme-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(201, 168, 76, 0.2);
+}
+
+/* Benefit Tier Bar */
+.dg-benefit-tier-bar {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 35px;
+    margin: 15px 0;
+}
+
+.dg-benefit-tier-bar .tier {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: opacity 0.3s ease;
+}
+
+.dg-benefit-tier-bar .tier.inactive {
+    opacity: 0.4;
+}
+
+.dg-benefit-tier-bar .tier-1 { background: var(--dg-tier1); flex: 75; }
+.dg-benefit-tier-bar .tier-2 { background: var(--dg-tier2); flex: 75; }
+.dg-benefit-tier-bar .tier-3 { background: var(--dg-tier3); flex: 75; }
+.dg-benefit-tier-bar .tier-4 { background: var(--dg-tier4); flex: 75; }
+.dg-benefit-tier-bar .tier-none { background: var(--dg-tier-none); flex: 30; }
+
+/* Gold Rate Badge */
+.dg-gold-rate-badge {
+    background: var(--dg-gold);
+    color: var(--dg-text-on-gold);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    display: inline-block;
+    animation: dg-pulse 2s infinite;
+}
+
+@keyframes dg-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(201, 168, 76, 0); }
+}
+
+/* Stat Cards */
+.dg-stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.dg-stat-card .dg-stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dg-gold), var(--dg-gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--dg-text-on-gold);
+}
+
+.dg-stat-card .dg-stat-info h5 {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.dg-stat-card .dg-stat-info h3 {
+    margin: 5px 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dg-gold-dark);
+}
+
+/* Progress Circle */
+.dg-progress-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(var(--dg-gold) calc(var(--progress) * 1%), #e0e0e0 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 auto;
+}
+
+.dg-progress-circle::before {
+    content: '';
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dg-progress-circle .dg-progress-text {
+    position: absolute;
+    text-align: center;
+}
+
+.dg-progress-circle .dg-progress-text .day-current {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--dg-gold-dark);
+    line-height: 1;
+}
+
+.dg-progress-circle .dg-progress-text .day-total {
+    font-size: 0.9rem;
+    color: #999;
+}
+
+/* Payment History Table */
+.dg-payment-history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dg-payment-history-table th {
+    background: var(--dg-gold-light);
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--dg-text-on-gold);
+    border-bottom: 2px solid var(--dg-gold);
+}
+
+.dg-payment-history-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.dg-payment-history-table tr:nth-child(even) {
+    background: #fafafa;
+}
+
+.dg-payment-history-table tr:hover {
+    background: var(--dg-gold-light);
+}
+
+/* Tier Badges */
+.dg-tier-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: white;
+}
+
+.dg-tier-badge-1 { background: var(--dg-tier1); }
+.dg-tier-badge-2 { background: var(--dg-tier2); }
+.dg-tier-badge-3 { background: var(--dg-tier3); }
+.dg-tier-badge-4 { background: var(--dg-tier4); }
+.dg-tier-badge-0 { background: var(--dg-tier-none); }
+
+/* KYC Upload Zone */
+.dg-kyc-upload-zone {
+    border: 2px dashed var(--dg-gold);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    background: var(--dg-gold-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dg-kyc-upload-zone:hover, .dg-kyc-upload-zone.dragover {
+    background: white;
+    border-color: var(--dg-gold-dark);
+}
+
+.dg-kyc-upload-zone i {
+    font-size: 3rem;
+    color: var(--dg-gold);
+    margin-bottom: 15px;
+}
+
+/* Store Select */
+.dg-store-select {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px 15px;
+    width: 100%;
+    transition: border-color 0.3s ease;
+}
+
+.dg-store-select:focus {
+    border-color: var(--dg-gold);
+    outline: none;
+}
+
+/* Maturity Countdown */
+.dg-maturity-countdown {
+    background: linear-gradient(135deg, var(--dg-gold), var(--dg-gold-dark));
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.dg-maturity-countdown .countdown-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.dg-maturity-countdown .countdown-time {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.dg-maturity-countdown .countdown-time span {
+    margin: 0 5px;
+}
+
+/* Feature Cards */
+.dg-feature-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+
+.dg-feature-card i {
+    font-size: 2.5rem;
+    color: var(--dg-gold);
+    margin-bottom: 15px;
+}
+
+.dg-feature-card h4 {
+    margin-bottom: 10px;
+    color: var(--dg-text-on-gold);
+}
+
+.dg-feature-card p {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Status Badges */
+.dg-status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.dg-status-active { background: #d4edda; color: #155724; }
+.dg-status-matured { background: #fff3cd; color: #856404; }
+.dg-status-redeemed { background: #cce5ff; color: #004085; }
+.dg-status-early_exit { background: #f8d7da; color: #721c24; }
+.dg-status-pending { background: #fff3cd; color: #856404; }
+.dg-status-approved { background: #d4edda; color: #155724; }
+.dg-status-completed { background: #cce5ff; color: #004085; }
+.dg-status-rejected { background: #f8d7da; color: #721c24; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dg-benefit-tier-bar {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .dg-benefit-tier-bar .tier {
+        padding: 8px;
+        margin-bottom: 2px;
+    }
+    
+    .dg-progress-circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .dg-progress-circle::before {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .dg-progress-circle .dg-progress-text .day-current {
+        font-size: 1.4rem;
+    }
+}

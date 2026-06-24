@@ -1,0 +1,37 @@
+# Dependencies
+/vendor/
+
+# Environment (contains real secrets)
+.env
+.env.local
+.env.production
+
+# Uploaded files
+/uploads/
+
+# Logs
+*.log
+/includes/logs/
+
+# Cache
+.cache/
+.phpunit.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Debug info
+debug*.html
+metal_rates_cache.json
+
+# Backup files
+*.bak
+*.backup
+*.old

@@ -1,0 +1,16 @@
+# File: customer/.htaccess
+RewriteEngine On
+
+# Force HTTPS only when not on localhost
+RewriteCond %{HTTP_HOST} !^localhost [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Manifest headers
+AddType application/manifest+json .json
+
+# Service worker headers
+<Files "service-worker.js">
+    Header set Service-Worker-Allowed "/"
+    Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+</Files>
